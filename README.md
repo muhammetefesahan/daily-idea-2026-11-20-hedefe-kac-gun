@@ -8,13 +8,14 @@ Aklıma bu geldi: bir hesap 1 milyon takipçiye ne zaman ulaşır? Herkes son bi
 
 ## Ben nasıl kullanıyorum?
 
-1. Klasörde `python3 -m http.server 8000` komutunu çalıştırıp tarayıcıda `http://localhost:8000` adresini açıyorum. (`?ornek` eklersem uydurma örnek açılıyor.)
+1. `index.html` dosyasına çift tıklıyorum; sayfa tarayıcıda açılıyor, sunucu gerekmiyor. (Adres çubuğundaki adresin sonuna `?ornek` eklersem uydurma örnek açılıyor.)
 2. **Sayacın geçmişi** kutusuna her satıra bir tarih ve o günkü sayıyı yapıştırıyorum. `2026-11-01 812.400`, `01.11.2026;812400`, `2026-11-01, 812,4 bin` ve `1,2 milyon` gibi yazımların hepsini okuyor. Her gün ölçmem gerekmiyor; aradaki boş günler sorun değil.
 3. **Hedef** boşsa son sayının üstündeki ilk yuvarlak sayıyı alıyor (1, 2, 5 × 10'un katları). İstersem kendim yazıyorum.
 4. Üstte en iyi bilen varsayımın tarihi çıkıyor. **Kim ne diyor?** tablosunda dört varsayımın tarihini, %10–%90 aralığını ve sınavda ne kadar kaçırdığını görüyorum. Bir satıra tıklayınca o eğri grafikte öne çıkıyor.
 
 ## Ben içeride ne yaptım?
 
+- **Tek dosya:** `index.html` her şeyin içine gömülü olduğu tek bir dosya, çift tıklayınca açılsın diye (tarayıcılar dosyadan açılan sayfada ayrı JavaScript modül dosyasını yüklemiyor). Sayfanın iskeleti `sayfa.html`'de, stiller `style.css`'te, kod `core.mjs` ve `app.mjs`'te; `node yap.mjs` bunları birleştirip `index.html`'i üretiyor. Kaynaklardan birini değiştirirsem `node yap.mjs`'i yeniden çalıştırıyorum.
 - `core.mjs` bütün hesabı yapıyor, `app.mjs` sadece ekranı çiziyor.
 - **Dört varsayım:**
   - **Son haftanın hızıyla:** son 7 günün eğimini bulup son ölçümden ileri uzatıyorum.

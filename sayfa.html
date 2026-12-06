@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hedefe Kaç Gün</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>/*STIL*/</style>
+</head>
+<body>
+  <header>
+    <h1>🎯 Hedefe Kaç Gün</h1>
+    <p>Bir sayacın geçmişini yapıştır: takipçi, abone, indirme, yıldız... Dört farklı büyüme varsayımı hedefe ne zaman varacağını söylesin, hangisinin geçmişi daha iyi bildiği de sınansın.</p>
+  </header>
+
+  <main>
+    <section class="sol">
+      <div class="kart">
+        <h2>Sayacın geçmişi</h2>
+        <label for="metin">Her satıra bir tarih ve o günkü sayı</label>
+        <textarea id="metin" rows="12" spellcheck="false" placeholder="2026-11-01  812.400&#10;02.11.2026  815 bin&#10;2026-11-03; 1,2 milyon"></textarea>
+        <p class="not" id="okunan"></p>
+        <div class="izgara">
+          <label>Neyi sayıyorum? <input id="ad" maxlength="24" placeholder="takipçi"></label>
+          <label>Hedef <input id="hedef" inputmode="numeric" placeholder="1 milyon"></label>
+        </div>
+        <div class="dugmeler">
+          <button type="button" id="donum" class="ikinci">Sonraki yuvarlak sayı</button>
+          <button type="button" id="ornek" class="ikinci">Örnek koy</button>
+          <button type="button" id="temizle" class="ikinci">Temizle</button>
+        </div>
+        <p class="not">Yazdıkların sadece bu tarayıcıda duruyor.</p>
+      </div>
+
+      <div class="kart">
+        <h2>Dört varsayım</h2>
+        <ul class="modeller" id="modelListe"></ul>
+        <p class="not">Hepsinden önce bir sınav yapıyorum: son ölçümlerin dörtte birini saklıyorum, kalanla eğriyi çiziyorum ve sakladığım günleri ne kadar tutturduğuna bakıyorum. En az kaçıran "en iyi bilen" oluyor.</p>
+      </div>
+    </section>
+
+    <section class="sag">
+      <div class="kart ozet" id="ozet"></div>
+      <div class="kart">
+        <h2>Eğriler</h2>
+        <div id="grafik"></div>
+      </div>
+      <div class="kart">
+        <h2>Kim ne diyor?</h2>
+        <div class="tablo-kap"><table class="tahminler" id="tahminler"></table></div>
+        <p class="not">%10–%90: geçmişteki sapmaları karıştırıp aynı eğriyi 200 kez yeniden çizdim; varış tarihlerinin %80'i bu aralığa düştü. Gerçek aralık genelde daha geniştir, çünkü gelecek geçmişe benzemek zorunda değil.</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">/*BETIK*/</script>
+</body>
+</html>

@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
 <html lang="tr">
 <head>
   <meta charset="utf-8">
@@ -6,7 +7,91 @@
   <title>Hedefe Kaç Gün</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+:root {
+  --ink: #0d0709; --ink2: #1a0d10; --border: #3a1a1e; --cream: #fff1d2;
+  --gold: #ffcf3a; --red: #c8322b; --teal: #5fd7ff; --green: #5fcf7a; --orange: #ff8a3d;
+  --soft: #c9b9a0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--cream); font-family: Rubik, system-ui, sans-serif; }
+header { padding: 22px 28px 6px; }
+h1 { margin: 0; font-size: 30px; font-weight: 800; color: var(--gold); }
+header p { margin: 6px 0 0; color: var(--soft); max-width: 900px; }
+main { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 18px; padding: 14px 28px 28px; align-items: start; }
+.sol, .sag { min-width: 0; }
+.kart { background: var(--ink2); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; min-width: 0; }
+.kart h2 { margin: 0 0 12px; font-size: 18px; color: var(--gold); }
+.not { color: var(--soft); font-size: 13px; margin: 10px 0 0; }
+.not b { color: var(--cream); }
+.uyari-yazi { color: #ff8f86; }
+
+button { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 9px 14px; cursor: pointer; background: var(--teal); color: var(--ink); }
+button:hover { filter: brightness(1.12); }
+.ikinci { background: var(--ink); color: var(--cream); border: 1px solid var(--border); }
+input, textarea { font: inherit; color: var(--cream); background: var(--ink); border: 1px solid var(--border); border-radius: 10px; padding: 7px 8px; width: 100%; min-width: 0; }
+textarea { font-family: ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.45; resize: vertical; margin-top: 4px; }
+input:focus, textarea:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+input.hatali { border-color: var(--red); }
+label { display: grid; gap: 4px; font-size: 13px; color: var(--soft); min-width: 0; }
+.izgara { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.dugmeler { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+
+.modeller { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 13.5px; }
+.modeller li { display: flex; gap: 10px; align-items: baseline; color: var(--soft); }
+.modeller li i { flex: none; width: 14px; height: 4px; border-radius: 2px; transform: translateY(-3px); }
+.modeller b { color: var(--cream); }
+
+.ozet { border-color: var(--gold); }
+.ozet.iyi { border-color: #2f6b3d; } .ozet.iyi .dev { color: var(--green); }
+.ozet.kotu { border-color: #8a2a22; } .ozet.kotu .dev { color: #ff8f86; }
+.dev { font-size: 42px; font-weight: 800; color: var(--gold); line-height: 1.05; }
+.dev small { font-size: 17px; color: var(--cream); font-weight: 600; margin-left: 4px; }
+.kim { margin: 10px 0 0; font-size: 14.5px; }
+.kutular { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.kutular div { background: var(--ink); border: 1px solid var(--border); border-radius: 12px; padding: 10px; min-width: 0; }
+.kutular b { display: block; font-size: 18px; font-weight: 800; }
+.kutular span { font-size: 12px; color: var(--soft); }
+
+.tablo-kap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-size: 12px; color: var(--soft); font-weight: 600; padding: 0 8px 6px 0; white-space: nowrap; }
+td { padding: 9px 8px 9px 0; border-top: 1px solid var(--border); vertical-align: top; }
+td small { display: block; color: var(--soft); font-size: 12px; margin-top: 2px; }
+.tahminler tbody tr { cursor: pointer; }
+.tahminler tbody tr:hover td { background: rgba(255, 207, 58, 0.05); }
+.tahminler tr.secili td { background: rgba(255, 207, 58, 0.1); }
+.nokta { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; }
+.rozet { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 99px; margin-left: 6px; }
+.rozet.kotu { color: #ff8f86; border: 1px solid #8a2a22; }
+.rozet.iyi { color: var(--green); border: 1px solid #2f6b3d; }
+
+.grafik { width: 100%; height: auto; display: block; font-family: Rubik, system-ui, sans-serif; }
+.grafik .eksen text { fill: var(--soft); font-size: 11.5px; }
+.grafik .etiket { fill: var(--gold); font-size: 11px; opacity: 0.8; }
+.grafik .hedef-yazi { fill: var(--gold); font-size: 12px; font-weight: 600; }
+.lejant { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--soft); margin-top: 8px; }
+.lejant i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+.lejant .nokta-lejant { width: 6px; height: 6px; border-radius: 50%; background: var(--cream); }
+
+@media (max-width: 1000px) {
+  header { padding: 18px 16px 4px; }
+  main { grid-template-columns: minmax(0, 1fr); padding: 12px 16px 24px; }
+  .sag { display: contents; }
+  .sag .ozet { order: -2; }
+  .sag .ozet + .kart { order: -1; }
+}
+@media (max-width: 520px) {
+  .dev { font-size: 32px; }
+  .dev small { display: block; margin: 4px 0 0; }
+  .kutular { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .izgara { grid-template-columns: minmax(0, 1fr); }
+  table { font-size: 13px; }
+  th:nth-child(3), td:nth-child(3) { display: none; }
+  .rozet { margin-left: 0; margin-top: 3px; }
+}
+</style>
 </head>
 <body>
   <header>
@@ -54,6 +139,519 @@
     </section>
   </main>
 
-  <script type="module" src="app.mjs"></script>
+  <script type="module">
+// ---- core.mjs ----
+const __core = (() => {
+// Hedefe Kaç Gün: bir sayacın geçmişinden (takipçi, abone, indirme...) hedef sayıya ne zaman varacağını
+// dört farklı büyüme varsayımıyla tahmin eder ve hangisinin geçmişi daha iyi bildiğini sınar.
+
+// ---------- Tarihler ----------
+const GUN = 86400000;
+const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+
+// "2026-11-20", "20.11.2026", "20/11/2026" -> gün numarası (1970'ten beri). Geçersizse null.
+function tarihOku(yazi) {
+  const s = String(yazi).trim();
+  let y, a, g, m;
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) [y, a, g] = [+m[1], +m[2], +m[3]];
+  else if ((m = s.match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})$/))) [g, a, y] = [+m[1], +m[2], +m[3]];
+  else return null;
+  if (a < 1 || a > 12 || g < 1) return null;
+  const ms = Date.UTC(y, a - 1, g);
+  const d = new Date(ms);
+  if (d.getUTCFullYear() !== y || d.getUTCMonth() !== a - 1 || d.getUTCDate() !== g) return null;   // 31 Şubat gibi
+  return Math.round(ms / GUN);
+}
+function isoYaz(gun) { return new Date(Math.round(gun) * GUN).toISOString().slice(0, 10); }
+function tarihYaz(gun) {
+  const d = new Date(Math.round(gun) * GUN);
+  return `${d.getUTCDate()} ${AYLAR[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
+// ---------- Sayılar ----------
+// "873.400", "873,400", "873 400", "1,2 milyon", "1.2M", "873,4 bin", "12K" -> sayı. Geçersizse null.
+function sayiOku(yazi) {
+  let s = String(yazi).trim().toLocaleLowerCase('tr-TR').replace(/\s+/g, ' ');
+  let carpan = 1;
+  const ek = s.match(/^(.*?)\s*(milyar|milyon|bin|mn|m|b|k)$/);
+  if (ek) { s = ek[1]; carpan = { milyar: 1e9, milyon: 1e6, mn: 1e6, m: 1e6, bin: 1e3, b: 1e3, k: 1e3 }[ek[2]]; }
+  if (!s) return null;
+  if (carpan > 1) {
+    // Ekli sayıda nokta ya da virgül ondalık ayıracıdır: "1,25 milyon"
+    if (!/^\d+([.,]\d+)?$/.test(s)) return null;
+    return Math.round(parseFloat(s.replace(',', '.')) * carpan);
+  }
+  // Eksiz sayı tam sayıdır; nokta, virgül ve boşluk binlik ayıracıdır: "873.400", "1,000,000"
+  if (!/^\d{1,3}([., ]\d{3})*$|^\d+$/.test(s)) return null;
+  return parseInt(s.replace(/[., ]/g, ''), 10);
+}
+
+function kisaSayi(n) {
+  const yaz = (x, d) => x.toLocaleString('tr-TR', { maximumFractionDigits: d });
+  const a = Math.abs(n);
+  if (a >= 1e9) return `${yaz(n / 1e9, 2)} milyar`;
+  if (a >= 1e6) return `${yaz(n / 1e6, 2)} milyon`;
+  if (a >= 1e4) return `${yaz(n / 1e3, 1)} bin`;
+  return yaz(n, 0);
+}
+
+// Son değerin üstündeki ilk "yuvarlak" hedef: 1, 2, 5 × 10^k
+function sonrakiDonum(y) {
+  let k = 10 ** Math.floor(Math.log10(Math.max(1, y)));
+  for (;;) {
+    for (const c of [1, 2, 5]) if (c * k > y) return c * k;
+    k *= 10;
+  }
+}
+
+// ---------- Yapıştırılan metni okuma ----------
+// Her satır: tarih ve sayı (boşluk, sekme, noktalı virgül ya da virgülle ayrılmış). Aynı gün iki kez varsa sonuncusu kalır.
+function metniOku(metin) {
+  const satirlar = String(metin).split(/\r?\n/);
+  const harita = new Map(), hatalar = [];
+  satirlar.forEach((satir, i) => {
+    const s = satir.trim();
+    if (!s || s.startsWith('#')) return;
+    const m = s.match(/^([0-9./-]+)[\s;,]+(.+)$/);
+    const gun = m ? tarihOku(m[1]) : null;
+    const deger = m ? sayiOku(m[2]) : null;
+    if (gun === null || deger === null) { if (i > 0 || !/[a-zçğışöü]/i.test(s)) hatalar.push(i + 1); return; }   // ilk satır başlık olabilir
+    harita.set(gun, deger);
+  });
+  const noktalar = [...harita].map(([gun, y]) => ({ gun, y })).sort((a, b) => a.gun - b.gun);
+  return { noktalar, hatalar };
+}
+
+// ---------- En küçük kareler ----------
+function dogruUydur(xs, ys) {
+  const n = xs.length;
+  let sx = 0, sy = 0;
+  for (let i = 0; i < n; i++) { sx += xs[i]; sy += ys[i]; }
+  const mx = sx / n, my = sy / n;
+  let sxx = 0, sxy = 0;
+  for (let i = 0; i < n; i++) { sxx += (xs[i] - mx) ** 2; sxy += (xs[i] - mx) * (ys[i] - my); }
+  const b = sxx > 0 ? sxy / sxx : 0;
+  return { a: my - b * mx, b };
+}
+
+// ---------- Modeller ----------
+// Her model: uydur(ts, ys) -> { f(t), ulas(hedef) -> t ya da null (hiç varmaz) }
+// t, ilk ölçümden bu yana geçen gün sayısı.
+const MODELLER = [
+  { id: 'son', ad: 'Son haftanın hızıyla', kisa: 'son hafta', enAz: 2,
+    aciklama: 'Son 7 günde ne kadar arttıysa hep o hızla artar.' },
+  { id: 'dogru', ad: 'Düz çizgi', kisa: 'düz', enAz: 2,
+    aciklama: 'Bütün geçmişe en iyi oturan doğru. Her gün aynı sayıda yeni takipçi.' },
+  { id: 'ustel', ad: 'Katlanarak', kisa: 'katlanarak', enAz: 2,
+    aciklama: 'Her gün aynı yüzde kadar büyür. Büyüdükçe hızlanır.' },
+  { id: 'lojistik', ad: 'Doyarak', kisa: 'doyarak', enAz: 4,
+    aciklama: 'Önce hızlanır, sonra bir tavana yaklaşırken yavaşlar (lojistik eğri).' },
+];
+
+function dogrusalModel(ts, ys) {
+  const { a, b } = dogruUydur(ts, ys);
+  return { a, b, f: t => a + b * t, ulas: h => (b > 0 ? (h - a) / b : null) };
+}
+
+function sonHaftaModel(ts, ys) {
+  const son = ts[ts.length - 1];
+  const idx = ts.map((t, i) => i).filter(i => ts[i] >= son - 7);
+  if (idx.length < 2) { idx.unshift(ts.length - 2); }
+  const m = dogrusalModel(idx.map(i => ts[i]), idx.map(i => ys[i]));
+  // Son ölçümden geçen doğru: "bugünden itibaren bu hızla"
+  const a = ys[ys.length - 1] - m.b * son, b = m.b;
+  return { a, b, f: t => a + b * t, ulas: h => (b > 0 ? (h - a) / b : null) };
+}
+
+function ustelModel(ts, ys) {
+  if (ys.some(y => y <= 0)) return null;
+  const { a, b } = dogruUydur(ts, ys.map(Math.log));
+  return { a, b, gunlukYuzde: Math.expm1(b), f: t => Math.exp(a + b * t), ulas: h => (b > 0 ? (Math.log(h) - a) / b : null) };
+}
+
+// Lojistik: y = K / (1 + e^(-r(t - m))). K sabitken ln(K/y - 1) = -r·t + r·m doğrusaldır.
+// K'yı log ölçekli bir ızgarada tarayıp her biri için doğruyu uydurur, hatayı asıl ölçekte ölçerim; sonra altın oranla inceltirim.
+function lojistikDene(ts, ys, K) {
+  const z = ys.map(y => Math.log(K / y - 1));
+  const { a, b } = dogruUydur(ts, z);
+  const r = -b;
+  if (!(r > 0)) return null;
+  const m = a / r;
+  const f = t => K / (1 + Math.exp(-r * (t - m)));
+  let sse = 0;
+  for (let i = 0; i < ts.length; i++) sse += (ys[i] - f(ts[i])) ** 2;
+  return { K, r, m, sse, f };
+}
+function lojistikModel(ts, ys) {
+  if (ys.some(y => y <= 0)) return null;
+  const enCok = Math.max(...ys);
+  const alt = Math.log(enCok * 1.0005), ust = Math.log(enCok * 1000);
+  let en = null, enI = -1;
+  const N = 160;
+  for (let i = 0; i <= N; i++) {
+    const s = lojistikDene(ts, ys, Math.exp(alt + (ust - alt) * i / N));
+    if (s && (!en || s.sse < en.sse)) { en = s; enI = i; }
+  }
+  if (!en) return null;
+  let lo = alt + (ust - alt) * Math.max(0, enI - 1) / N, hi = alt + (ust - alt) * Math.min(N, enI + 1) / N;
+  const g = (Math.sqrt(5) - 1) / 2;
+  const deg = x => lojistikDene(ts, ys, Math.exp(x))?.sse ?? Infinity;
+  let c = hi - g * (hi - lo), d = lo + g * (hi - lo), fc = deg(c), fd = deg(d);
+  for (let k = 0; k < 60; k++) {
+    if (fc < fd) { hi = d; d = c; fd = fc; c = hi - g * (hi - lo); fc = deg(c); }
+    else { lo = c; c = d; fc = fd; d = lo + g * (hi - lo); fd = deg(d); }
+  }
+  const ince = lojistikDene(ts, ys, Math.exp((lo + hi) / 2));
+  if (ince && ince.sse < en.sse) en = ince;
+  const { K, r, m, f } = en;
+  return { K, r, m, tavanda: enI === N, f, ulas: h => (h < K ? m - Math.log(K / h - 1) / r : null) };
+}
+
+function uydur(id, ts, ys) {
+  if (ts.length < (MODELLER.find(m => m.id === id)?.enAz ?? 2)) return null;
+  if (id === 'son') return sonHaftaModel(ts, ys);
+  if (id === 'dogru') return dogrusalModel(ts, ys);
+  if (id === 'ustel') return ustelModel(ts, ys);
+  if (id === 'lojistik') return lojistikModel(ts, ys);
+  throw new Error('Bilinmeyen model: ' + id);
+}
+
+// ---------- Rastgele ----------
+function rastgele(tohum) {
+  let s = tohum >>> 0 || 1;
+  return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return (s + 0.5) / 4294967296; };
+}
+
+// ---------- Geçmişi bilme sınavı ----------
+// Son %25'lik kısmı (en az 2 ölçüm) saklayıp kalanla uydururum; saklanan günleri ne kadar tutturduğuna bakarım.
+// Hata: ortalama mutlak yüzde hata, ama artışa göre: |tahmin - gerçek| / (gerçek - sınavın başındaki değer).
+// Böylece 1 milyonda 5 binlik kaçırma "%0,5" diye küçük görünmez; o dönemdeki artışın yüzde kaçı kaçırıldı, ona bakılır.
+function sina(noktalar) {
+  const n = noktalar.length;
+  const sakla = Math.max(2, Math.floor(n / 4));
+  const egit = n - sakla;
+  if (egit < 2) return {};
+  const t0 = noktalar[0].gun;
+  const ts = noktalar.slice(0, egit).map(p => p.gun - t0), ys = noktalar.slice(0, egit).map(p => p.y);
+  const taban = ys[ys.length - 1];
+  const sonuc = {};
+  for (const m of MODELLER) {
+    const mod = uydur(m.id, ts, ys);
+    if (!mod) continue;
+    let topHata = 0, topArtis = 0;
+    for (let i = egit; i < n; i++) {
+      const t = noktalar[i].gun - t0;
+      topHata += Math.abs(mod.f(t) - noktalar[i].y);
+      topArtis += Math.abs(noktalar[i].y - taban);
+    }
+    sonuc[m.id] = { hata: topArtis > 0 ? topHata / topArtis : topHata > 0 ? Infinity : 0, egit, sakla };
+  }
+  return sonuc;
+}
+
+// ---------- Ana hesap ----------
+// Her model için: hedefe varış günü, bootstrap ile %10–%90 aralığı, sınav hatası.
+function tahminEt(noktalar, hedef, { tekrar = 200, tohum = 1 } = {}) {
+  const n = noktalar.length;
+  if (n < 2) return { yeterli: false, modeller: [] };
+  const t0 = noktalar[0].gun, son = noktalar[n - 1];
+  const ts = noktalar.map(p => p.gun - t0), ys = noktalar.map(p => p.y);
+  const sinav = sina(noktalar);
+  const r = rastgele(tohum);
+  const UFUK = 3650;   // 10 yıldan sonrasını "çok uzak" sayarım
+
+  const modeller = MODELLER.map(m => {
+    const mod = uydur(m.id, ts, ys);
+    if (!mod) return { ...m, yok: true };
+    let varis = mod.ulas(hedef);
+    if (varis !== null && !(isFinite(varis))) varis = null;
+    if (varis !== null && varis - (son.gun - t0) > UFUK) varis = Infinity;
+
+    // Kalıntı bootstrap'ı: modelin artıklarını karıştırıp yeni geçmişler üretir, her birine yeniden uydururum.
+    // Üstelde artıklar log ölçekte alınır. "Son hafta" modeli için aralık hesaplamam (iki üç noktaya dayanıyor).
+    const dagilim = [];
+    let hic = 0;
+    if (m.id !== 'son' && son.y < hedef) {
+      const log = m.id === 'ustel';
+      const tahmin = ts.map(t => mod.f(t));
+      const artik = ys.map((y, i) => (log ? Math.log(y) - Math.log(tahmin[i]) : y - tahmin[i]));
+      for (let k = 0; k < tekrar; k++) {
+        const yy = tahmin.map(p => {
+          const e = artik[Math.floor(r() * n)];
+          return log ? p * Math.exp(e) : p + e;
+        });
+        if (yy.some(y => y <= 0) && m.id !== 'dogru') { hic++; continue; }
+        const mk = uydur(m.id, ts, yy);
+        const v = mk ? mk.ulas(hedef) : null;
+        if (v === null || !isFinite(v) || v - (son.gun - t0) > UFUK) hic++;
+        else dagilim.push(v);
+      }
+      dagilim.sort((a, b) => a - b);
+    }
+    const yuzdelik = p => {
+      // "hiç varmaz" sonuçları en sona (sonsuz) koyup yüzdeliği bütün tekrarlar üzerinden alırım
+      const toplam = dagilim.length + hic;
+      const i = Math.min(toplam - 1, Math.floor(p * toplam));
+      return i < dagilim.length ? dagilim[i] + t0 : Infinity;
+    };
+    const aralik = dagilim.length + hic > 0 ? { alt: yuzdelik(0.1), ust: yuzdelik(0.9), hicOrani: hic / (dagilim.length + hic) } : null;
+
+    // Eğri hedefi bugünden önce geçmiş ama gerçek sayı hâlâ altında: bu model geçmişe uymuyor demektir
+    const gecmisti = son.y < hedef && varis !== null && isFinite(varis) && varis + t0 < son.gun;
+    return {
+      ...m, mod, gecmisti,
+      varis: son.y >= hedef ? son.gun : varis === null ? null : varis === Infinity ? Infinity : varis + t0,
+      aralik,
+      hata: sinav[m.id]?.hata ?? null,
+      egri: t => mod.f(t - t0),
+      tavan: m.id === 'lojistik' ? mod.K : null,
+      gunlukYuzde: m.id === 'ustel' ? mod.gunlukYuzde : null,
+      gunlukArtis: m.id === 'son' || m.id === 'dogru' ? mod.b : null,
+    };
+  });
+
+  const sinanan = modeller.filter(m => !m.yok && m.hata !== null && isFinite(m.hata));
+  const enIyi = sinanan.length ? sinanan.reduce((a, b) => (b.hata < a.hata ? b : a)).id : null;
+  return { yeterli: true, modeller, enIyi, sonGun: son.gun, sonDeger: son.y, ulasti: son.y >= hedef, sinav };
+}
+
+// "kaç gün sonra" yazısı
+function kalanYaz(gun, bugun) {
+  if (gun === null) return 'hiç varmıyor';
+  if (gun === Infinity) return '10 yıldan uzun';
+  const d = Math.ceil(gun - bugun - 1e-9);
+  if (d <= 0) return 'çoktan vardı';
+  if (d < 60) return `${d} gün sonra`;
+  if (d < 730) return `yaklaşık ${Math.round(d / 30.44)} ay sonra`;
+  return `yaklaşık ${(Math.round(d / 365.25 * 10) / 10).toLocaleString('tr-TR')} yıl sonra`;
+}
+
+// ---------- Uydurma örnek ----------
+// Bir mahalle kahvecisinin hesabı: yaz sonunda bir video tuttu, büyüme hızlandı, şimdi yavaşlıyor.
+function ornekUret() {
+  const r = rastgele(2026);
+  const bas = tarihOku('2026-08-22');
+  const noktalar = [];
+  for (let d = 0; d <= 90; d++) {
+    if (d > 0 && d < 84 && r() < 0.35) continue;   // her gün bakılmamış; son hafta her gün bakılmış
+    const temel = 30000 + 1050000 / (1 + Math.exp(-0.055 * (d - 58)));
+    const gurultu = 1 + (r() - 0.5) * 0.008;
+    noktalar.push({ gun: bas + d, y: Math.round(temel * gurultu) });
+  }
+  return noktalar;
+}
+function noktalariYaz(noktalar) {
+  return noktalar.map(p => `${isoYaz(p.gun)}  ${p.y.toLocaleString('tr-TR')}`).join('\n');
+}
+
+return { MODELLER, dogruUydur, isoYaz, kalanYaz, kisaSayi, metniOku, noktalariYaz, ornekUret, rastgele, sayiOku, sina, sonrakiDonum, tahminEt, tarihOku, tarihYaz, uydur };
+})();
+// ---- app.mjs ----
+const { MODELLER, metniOku, sayiOku, kisaSayi, sonrakiDonum, tahminEt, tarihYaz, kalanYaz, ornekUret, noktalariYaz } = __core;
+
+const $ = id => document.getElementById(id);
+const ANAHTAR = 'hedefe-kac-gun-v1';
+const RENK = { son: '#ff8a3d', dogru: '#5fd7ff', ustel: '#ff8f86', lojistik: '#5fcf7a' };
+const AY3 = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+const ORNEK = { metin: noktalariYaz(ornekUret()), ad: 'takipçi', hedef: '' };
+let durum = { ...ORNEK };
+let secilen = null;
+let son = null;
+
+const kacama = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function kaydet() { try { localStorage.setItem(ANAHTAR, JSON.stringify(durum)); } catch { /* özel pencere */ } }
+function yukle() {
+  try {
+    const d = JSON.parse(localStorage.getItem(ANAHTAR) || 'null');
+    if (!d || typeof d.metin !== 'string') return;
+    durum = { metin: d.metin.slice(0, 200000), ad: String(d.ad ?? '').slice(0, 24), hedef: String(d.hedef ?? '').slice(0, 30) };
+  } catch { /* bozuk */ }
+}
+const kisaTarih = (gun, yilli) => {
+  const d = new Date(Math.round(gun) * 86400000);
+  return `${d.getUTCDate()} ${AY3[d.getUTCMonth()]}${yilli ? ` ${d.getUTCFullYear()}` : ''}`;
+};
+const yilOf = gun => new Date(Math.round(gun) * 86400000).getUTCFullYear();
+
+$('modelListe').innerHTML = MODELLER.map(m => `<li><i style="background:${RENK[m.id]}"></i><div><b>${m.ad}:</b> ${m.aciklama}</div></li>`).join('');
+
+function formuDoldur() { $('metin').value = durum.metin; $('ad').value = durum.ad; $('hedef').value = durum.hedef; }
+$('metin').oninput = () => { durum.metin = $('metin').value; kaydet(); gec(); };
+$('ad').oninput = () => { durum.ad = $('ad').value; kaydet(); gec(); };
+$('hedef').oninput = () => { durum.hedef = $('hedef').value; kaydet(); gec(); };
+$('donum').onclick = () => {
+  const { noktalar } = metniOku(durum.metin);
+  if (!noktalar.length) return;
+  durum.hedef = kisaSayi(sonrakiDonum(noktalar.at(-1).y));
+  formuDoldur(); kaydet(); hesap();
+};
+$('ornek').onclick = () => { durum = { ...ORNEK }; secilen = null; formuDoldur(); kaydet(); hesap(); };
+$('temizle').onclick = () => { durum = { metin: '', ad: '', hedef: '' }; secilen = null; formuDoldur(); kaydet(); hesap(); };
+
+let zaman = 0;
+function gec() { clearTimeout(zaman); zaman = setTimeout(hesap, 150); }
+
+function hesap() {
+  const { noktalar, hatalar } = metniOku(durum.metin);
+  const ad = kacama(durum.ad.trim() || 'sayı');
+  $('okunan').innerHTML = `${noktalar.length} ölçüm okundu${noktalar.length ? ` (${kisaTarih(noktalar[0].gun, true)} – ${kisaTarih(noktalar.at(-1).gun, true)})` : ''}.`
+    + (hatalar.length ? ` <span class="uyari-yazi">Okuyamadığım satırlar: ${hatalar.slice(0, 8).join(', ')}${hatalar.length > 8 ? '…' : ''}</span>` : '');
+
+  let hedef = null;
+  const hedefYazi = durum.hedef.trim();
+  if (hedefYazi) {
+    hedef = sayiOku(hedefYazi);
+    $('hedef').classList.toggle('hatali', hedef === null || hedef <= 0);
+    if (hedef !== null && hedef <= 0) hedef = null;
+  } else {
+    $('hedef').classList.remove('hatali');
+    if (noktalar.length) hedef = sonrakiDonum(noktalar.at(-1).y);
+  }
+  if (!hedefYazi && hedef) $('hedef').placeholder = kisaSayi(hedef);
+
+  if (noktalar.length < 2 || hedef === null) {
+    son = null;
+    $('ozet').className = 'kart ozet';
+    $('ozet').innerHTML = `<h2>Henüz hesap yok</h2><p class="not">${noktalar.length < 2 ? 'En az iki farklı günün ölçümü lazım. Ne kadar çok olursa sınav o kadar anlamlı olur.' : 'Hedefi bir sayı olarak yaz: 1.000.000, 1 milyon ya da 1M.'}</p>`;
+    $('grafik').innerHTML = '';
+    $('tahminler').innerHTML = '';
+    return;
+  }
+  const r = tahminEt(noktalar, hedef);
+  son = { r, noktalar, hedef, ad };
+  ozetCiz(); tabloCiz(); grafikCiz();
+}
+
+function varisYazi(m, r) {
+  if (m.yok) return { tarih: '—', kalan: 'bu veriyle çizilemiyor' };
+  if (m.gecmisti) return { tarih: '—', kalan: 'eğri hedefi çoktan geçmişti' };
+  if (m.varis === null) return { tarih: 'hiç', kalan: m.id === 'lojistik' ? `tavan ${kisaSayi(m.tavan)}` : 'sayı artmıyor' };
+  if (m.varis === Infinity) return { tarih: '10+ yıl', kalan: 'çok uzak' };
+  return { tarih: tarihYaz(Math.ceil(m.varis - 1e-9)), kalan: kalanYaz(m.varis, r.sonGun) };
+}
+function aralikYazi(m, r) {
+  if (!m.aralik || m.gecmisti || m.varis === null || m.varis === Infinity) return '—';
+  const { alt, ust } = m.aralik;
+  if (alt === Infinity) return 'çoğunda hiç';
+  const yilli = yilOf(alt) !== yilOf(r.sonGun) || (isFinite(ust) && yilOf(ust) !== yilOf(r.sonGun));
+  return `${kisaTarih(Math.ceil(alt), yilli)} – ${isFinite(ust) ? kisaTarih(Math.ceil(ust), yilli) : 'hiç'}`;
+}
+const hataYazi = h => (h === null ? '—' : !isFinite(h) ? 'çok' : `%${Math.round(h * 100).toLocaleString('tr-TR')}`);
+
+function ozetCiz() {
+  const { r, hedef, ad } = son;
+  const oz = $('ozet');
+  const sonHafta = r.modeller.find(m => m.id === 'son');
+  const kutular = `<div class="kutular">
+      <div><b>${kisaSayi(r.sonDeger)}</b><span>son ölçüm (${kisaTarih(r.sonGun)})</span></div>
+      <div><b>${r.ulasti ? '0' : kisaSayi(hedef - r.sonDeger)}</b><span>hedefe kalan</span></div>
+      <div><b>${sonHafta.gunlukArtis == null ? '—' : `${sonHafta.gunlukArtis >= 0 ? '+' : '−'}${kisaSayi(Math.round(Math.abs(sonHafta.gunlukArtis)))}`}</b><span>son haftada günde</span></div>
+    </div>`;
+  if (r.ulasti) {
+    oz.className = 'kart ozet iyi';
+    oz.innerHTML = `<h2>${kisaSayi(hedef)} ${ad}</h2><div class="dev">Çoktan vardın 🎉</div>${kutular}<p class="not">Son ölçüm hedefin üstünde. Yeni hedef için "Sonraki yuvarlak sayı"ya bas.</p>`;
+    return;
+  }
+  const en = r.modeller.find(m => m.id === (r.enIyi ?? 'dogru'));
+  const gecerli = r.modeller.filter(m => !m.yok && !m.gecmisti && m.varis !== null && isFinite(m.varis));
+  const v = en ? varisYazi(en, r) : { tarih: '—', kalan: '' };
+  const enErken = gecerli.length ? gecerli.reduce((a, b) => (b.varis < a.varis ? b : a)) : null;
+  const enGec = gecerli.length ? gecerli.reduce((a, b) => (b.varis > a.varis ? b : a)) : null;
+  oz.className = 'kart ozet' + (en && (en.varis === null || en.gecmisti) ? ' kotu' : '');
+  oz.innerHTML = `<h2>${kisaSayi(hedef)} ${ad} ne zaman?</h2>
+    <div class="dev">${v.tarih} <small>${v.kalan}</small></div>
+    <p class="kim">${r.enIyi ? `En iyi bilen: <b style="color:${RENK[en.id]}">${en.ad}</b>. Sınavda saklanan günlerdeki artışın ${hataYazi(en.hata)}'${hataEki(en.hata)} kadar kaçırdı.` : `Sınav için en az 4 ölçüm lazım; şimdilik <b style="color:${RENK[en.id]}">${en.ad.toLocaleLowerCase('tr-TR')}</b> varsayımını gösteriyorum.`}</p>
+    ${kutular}
+    ${enErken && enGec && enErken !== enGec ? `<p class="not">Varsayımlar arasında en erken <b>${kisaTarih(Math.ceil(enErken.varis), yilOf(enErken.varis) !== yilOf(r.sonGun))}</b> (${enErken.kisa}), en geç <b>${kisaTarih(Math.ceil(enGec.varis), yilOf(enGec.varis) !== yilOf(r.sonGun))}</b> (${enGec.kisa}) çıkıyor.</p>` : ''}`;
+}
+// "%21'i", "%40'ı" gibi ek
+function hataEki(h) {
+  if (h === null || !isFinite(h)) return 'ı';
+  let n = Math.round(h * 100);
+  if (n === 0) return 'ı';
+  if (n % 10) return { 1: 'i', 2: 'si', 3: 'ü', 4: 'ü', 5: 'i', 6: 'sı', 7: 'si', 8: 'i', 9: 'u' }[n % 10];
+  if (n % 100) return { 10: 'u', 20: 'si', 30: 'u', 40: 'ı', 50: 'si', 60: 'ı', 70: 'i', 80: 'i', 90: 'ı' }[n % 100];
+  return n % 1000 ? 'ü' : 'i';
+}
+
+function tabloCiz() {
+  const { r } = son;
+  $('tahminler').innerHTML = `<thead><tr><th>Varsayım</th><th>Varış</th><th>%10–%90</th><th>Sınavda kaçırdığı</th></tr></thead><tbody>`
+    + r.modeller.map(m => {
+      const v = varisYazi(m, r);
+      return `<tr data-m="${m.id}" class="${secilen === m.id ? 'secili' : ''}" tabindex="0">
+        <td><i class="nokta" style="background:${RENK[m.id]}"></i>${m.ad}${m.id === r.enIyi ? '<span class="rozet iyi">en iyi bilen</span>' : ''}${m.gecmisti ? '<span class="rozet kotu">geçmişe uymuyor</span>' : ''}</td>
+        <td><b>${v.tarih}</b><small>${v.kalan}</small></td>
+        <td>${aralikYazi(m, r)}</td>
+        <td>${hataYazi(m.hata)}</td></tr>`;
+    }).join('') + '</tbody>';
+  $('tahminler').querySelectorAll('tbody tr').forEach(tr => {
+    const sec = () => { secilen = secilen === tr.dataset.m ? null : tr.dataset.m; tabloCiz(); grafikCiz(); };
+    tr.onclick = sec;
+    tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sec(); } };
+  });
+}
+
+function grafikCiz() {
+  if (!son) return;
+  const { r, noktalar, hedef } = son;
+  const kap = $('grafik');
+  const W = Math.max(300, Math.round(kap.clientWidth || 600));
+  const H = W < 520 ? 250 : 300;
+  const sol = 58, sag = 12, ust = 14, alt = 26;
+  const t0 = noktalar[0].gun, sonGun = r.sonGun, aralik = sonGun - t0;
+  const varislar = r.modeller.filter(m => !m.yok && !m.gecmisti && m.varis !== null && isFinite(m.varis)).map(m => m.varis);
+  const ileri = Math.max(14, aralik * 0.3, Math.min(aralik * 0.8, (varislar.length ? Math.max(...varislar) : sonGun) - sonGun + 7));
+  const tMax = sonGun + ileri;
+  const yMax = Math.max(hedef, ...noktalar.map(p => p.y)) * 1.12;
+  const X = t => sol + (t - t0) / (tMax - t0) * (W - sol - sag);
+  const Y = y => ust + (1 - y / yMax) * (H - ust - alt);
+  const egriler = r.modeller.filter(m => !m.yok).map(m => {
+    const pts = [];
+    for (let k = 0; k <= 160; k++) {
+      const t = t0 + (tMax - t0) * k / 160;
+      const y = m.egri(t);
+      if (!isFinite(y)) continue;
+      pts.push(`${X(t).toFixed(1)},${Y(Math.max(-yMax, Math.min(yMax * 2, y))).toFixed(1)}`);
+    }
+    // "Son hafta" doğrusu sadece son haftadan ileriye anlamlı
+    const pts2 = m.id === 'son' ? pts.filter(p => +p.split(',')[0] >= X(sonGun - 7)) : pts;
+    const kalin = secilen === m.id ? 3.5 : secilen ? 1.2 : 2;
+    const saydam = secilen && secilen !== m.id ? 0.35 : 1;
+    return `<polyline points="${pts2.join(' ')}" fill="none" stroke="${RENK[m.id]}" stroke-width="${kalin}" opacity="${saydam}" stroke-linejoin="round" ${m.id === 'son' ? 'stroke-dasharray="6 4"' : ''}/>`;
+  }).join('');
+  const varisNoktalari = r.modeller.filter(m => !m.yok && !m.gecmisti && m.varis !== null && isFinite(m.varis) && m.varis <= tMax && !r.ulasti)
+    .map(m => `<circle cx="${X(m.varis).toFixed(1)}" cy="${Y(hedef).toFixed(1)}" r="${secilen === m.id ? 6 : 4.5}" fill="${RENK[m.id]}" stroke="#0d0709" stroke-width="1.5"/>`).join('');
+  const sinavBas = r.sinav.dogru ? noktalar[r.sinav.dogru.egit].gun : null;
+  const yCizgileri = [0.25, 0.5, 0.75, 1].map(f => {
+    const v = yMax / 1.12 * f;
+    return `<line x1="${sol}" x2="${W - sag}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#2a1418"/><text x="${sol - 6}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${kisaSayi(Math.round(v))}</text>`;
+  }).join('');
+  kap.innerHTML = `<svg class="grafik" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Ölçümler ve dört varsayımın eğrileri">
+    <defs><clipPath id="kirp"><rect x="${sol}" y="${ust}" width="${W - sol - sag}" height="${H - ust - alt}"/></clipPath></defs>
+    <g class="eksen">${yCizgileri}</g>
+    ${sinavBas !== null ? `<rect x="${X(sinavBas).toFixed(1)}" y="${ust}" width="${(X(sonGun) - X(sinavBas)).toFixed(1)}" height="${H - ust - alt}" fill="rgba(255,207,58,0.07)"/><text x="${((X(sinavBas) + X(sonGun)) / 2).toFixed(1)}" y="${ust + 12}" text-anchor="middle" class="etiket">sınav</text>` : ''}
+    <line x1="${X(sonGun).toFixed(1)}" x2="${X(sonGun).toFixed(1)}" y1="${ust}" y2="${H - alt}" stroke="#6a4a40" stroke-dasharray="2 3"/>
+    <line x1="${sol}" x2="${W - sag}" y1="${Y(hedef).toFixed(1)}" y2="${Y(hedef).toFixed(1)}" stroke="#ffcf3a" stroke-dasharray="7 5"/>
+    <text x="${sol + 6}" y="${(Y(hedef) - 6).toFixed(1)}" class="hedef-yazi">hedef ${kisaSayi(hedef)}</text>
+    <g clip-path="url(#kirp)">${egriler}
+      ${noktalar.map(p => `<circle cx="${X(p.gun).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="2.4" fill="#fff1d2"/>`).join('')}
+      ${varisNoktalari}</g>
+    <g class="eksen">
+      <text x="${sol}" y="${H - 8}">${kisaTarih(t0, true)}</text>
+      ${X(sonGun) - sol > 120 && W - sag - X(sonGun) > 70 ? `<text x="${X(sonGun).toFixed(1)}" y="${H - 8}" text-anchor="middle">son ölçüm</text>` : ''}
+      <text x="${W - sag}" y="${H - 8}" text-anchor="end">${kisaTarih(tMax, yilOf(tMax) !== yilOf(t0))}</text>
+    </g>
+  </svg>
+  <div class="lejant">${r.modeller.filter(m => !m.yok).map(m => `<span><i style="background:${RENK[m.id]}"></i>${m.kisa}</span>`).join('')}<span><i class="nokta-lejant"></i>ölçüm</span></div>`;
+}
+
+let boyut = 0;
+addEventListener('resize', () => { clearTimeout(boyut); boyut = setTimeout(grafikCiz, 120); });
+
+if (!new URLSearchParams(location.search).has('ornek')) yukle();
+formuDoldur();
+hesap();
+</script>
 </body>
 </html>
